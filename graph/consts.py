@@ -1,0 +1,5 @@
+LOAD_HISTORY = "load_history"
+ENRICH_CONTEXT = "enrich_context"
+DISPATCH = "dispatch"
+SAVE_HISTORY = "save_history"
+FORMAT_RESPONSE = "format_response"

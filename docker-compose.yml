@@ -1,0 +1,41 @@
+version: "3.9"
+
+# ============================================================
+# AGENTE_ORQUESTADOR_MEMORIA — docker-compose standalone
+#
+# Este archivo levanta únicamente el orquestador de memoria.
+# Se conecta a la red profuturo-network para comunicarse con
+# el AGENTE_SUPERVISOR ya desplegado en esa red.
+#
+# Uso:
+#   docker-compose up --build
+#
+# Requisitos previos:
+#   - La red 'profuturo-network' debe existir (creada por el
+#     docker-compose del AGENTE_SUPERVISOR).
+#   - El servicio 'supervisor-agent' debe estar corriendo.
+#   - Las variables REDIS_* deben apuntar a Azure Cache for Redis.
+# ============================================================
+
+services:
+  memory-orchestrator:
+    build:
+      context: .
+    container_name: memory-orchestrator
+    ports:
+      - "8004:8000"
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - profuturo-network
+    restart: on-failure
+
+networks:
+  profuturo-network:
+    external: true
